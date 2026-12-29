@@ -404,24 +404,20 @@
 <body class="text-slate-800 antialiased selection:bg-brand-500 selection:text-white">
 
    
-    <!-- 1. TOP LAUNCH RIBBON TICKER -->
+    <!-- 1. TOP NEW YEAR LAUNCH ANNOUNCEMENT -->
     <aside class="ann-bar-sticky text-white text-xs sm:text-sm py-2 px-4 shadow-sm">
-        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-center sm:text-left">
-            <div class="flex items-center gap-2.5 mx-auto sm:mx-0">
-                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-cyan-950 text-cyan-300 border border-cyan-700/60 shadow-sm">
-                    <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping mr-1.5"></span>
-                    LIVE NOW
-                </span>
-                <span class="font-medium text-slate-200">
-                    <span class="text-cyan-300 font-bold">Surya Plus is LIVE NOW!</span> · 
-                    <span class="text-amber-300 font-semibold">Your NEET 2027 preparation starts today</span>
-                </span>
-            </div>
-            <div class="flex items-center gap-3 mx-auto sm:mx-0">
-                <a href="https://obqype.courses.store/915302" target="_blank" rel="noopener noreferrer" class="btn-glow text-white font-bold px-4 py-2 rounded-full text-xs inline-flex items-center gap-1">
-                    BUY NOW <i class="ph ph-arrow-right"></i>
-                </a>
-            </div>
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-center">
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold bg-cyan-950 text-cyan-300 border border-cyan-700/60 shadow-sm uppercase tracking-wide">
+                New Year Special
+            </span>
+            <span class="font-semibold text-slate-100">
+                Surya Plus launches <span class="text-cyan-300 font-extrabold">1 Jan · 7:00 PM</span>
+                <span class="text-amber-300 font-extrabold"> · 50% OFF for first 15 mins</span>
+            </span>
+            <a href="javascript:void(0)" onclick="openNewYearPopup()"
+               class="btn-glow text-white font-extrabold px-4 py-2 rounded-full text-xs inline-flex items-center gap-1">
+                REGISTER NOW <i class="ph ph-arrow-right"></i>
+            </a>
         </div>
     </aside>
 
@@ -436,7 +432,7 @@
                         <img src="./logo.png" 
                              alt="Aditya Joshi Logo" 
                              class="w-full h-full object-contain brightness-125"
-                             onerror="this.src='https://placehold.co/80x80/0F172A/FFFFFF?text=AJ'">
+                             onerror="this.src='./logo.png'">
                     </div>
                     <div class="hidden sm:block text-left">
                         <span class="block text-[10px] font-mono font-bold tracking-widest text-cyan-300 uppercase">NEET UG · 2027</span>
@@ -563,7 +559,7 @@
                             </div>
                         </div>
 
-                        <!-- Surya Plus is live now -->
+                        <!-- New Year Special launch countdown -->
                         <div class="bg-white/90 backdrop-blur rounded-2xl p-6 border border-cyan-200 shadow-lg max-w-xl mx-auto lg:mx-0">
                             <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
                                 <span class="font-mono text-xs font-extrabold tracking-widest uppercase text-cyan-700 flex items-center gap-2">
@@ -571,22 +567,45 @@
                                         <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
                                         <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-cyan-600"></span>
                                     </span>
-                                    SURYA PLUS · LIVE NOW
+                                    NEW YEAR SPECIAL
                                 </span>
-                                <span class="text-xs font-bold bg-cyan-100 text-cyan-800 px-2.5 py-1 rounded-full uppercase tracking-wider">
-                                    ENROLMENTS OPEN
+                                <span class="text-xs font-bold bg-rose-100 text-rose-700 px-2.5 py-1 rounded-full uppercase tracking-wider">
+                                    50% OFF · FIRST 15 MINUTES
                                 </span>
                             </div>
-                            <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-950">The wait is over. Your next score starts here.</h2>
-                            <p class="text-sm text-slate-600 mt-2">Get instant access to all 30 NEET 2027 prediction mocks, detailed solutions and proof videos.</p>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-950">New Year Launch · 50% OFF</h2>
+                            <p class="text-sm text-slate-600 mt-2">Celebrate the New Year with an exclusive launch offer. Get 50% OFF during the first 15 minutes only!</p>
+                            <div class="grid grid-cols-4 gap-2 sm:gap-3 mt-5" id="new-year-countdown" aria-label="Countdown to 1 January 2027 at 7 PM">
+                                <div class="rounded-xl bg-slate-950 text-center py-3 px-1">
+                                    <span id="ny-days" class="block text-2xl sm:text-3xl font-extrabold text-cyan-300 tabular-nums">00</span>
+                                    <span class="block text-[9px] sm:text-[10px] font-bold tracking-widest text-slate-300 uppercase mt-1">Days</span>
+                                </div>
+                                <div class="rounded-xl bg-slate-950 text-center py-3 px-1">
+                                    <span id="ny-hours" class="block text-2xl sm:text-3xl font-extrabold text-cyan-300 tabular-nums">00</span>
+                                    <span class="block text-[9px] sm:text-[10px] font-bold tracking-widest text-slate-300 uppercase mt-1">Hours</span>
+                                </div>
+                                <div class="rounded-xl bg-slate-950 text-center py-3 px-1">
+                                    <span id="ny-minutes" class="block text-2xl sm:text-3xl font-extrabold text-cyan-300 tabular-nums">00</span>
+                                    <span class="block text-[9px] sm:text-[10px] font-bold tracking-widest text-slate-300 uppercase mt-1">Minutes</span>
+                                </div>
+                                <div class="rounded-xl bg-slate-950 text-center py-3 px-1">
+                                    <span id="ny-seconds" class="block text-2xl sm:text-3xl font-extrabold text-cyan-300 tabular-nums">00</span>
+                                    <span class="block text-[9px] sm:text-[10px] font-bold tracking-widest text-slate-300 uppercase mt-1">Seconds</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between gap-3 mt-4 pt-3 border-t border-slate-100 text-xs sm:text-sm">
+                                <span class="text-slate-600"><strong class="text-slate-800">Launch:</strong> 1 January · 7:00 PM IST</span>
+                                <span class="font-mono font-bold text-cyan-700">New Year Special</span>
+                            </div>
+                            <p id="ny-countdown-status" class="text-xs font-semibold text-center text-cyan-700 mt-3" aria-live="polite">Offer begins at launch and is valid for the first 15 minutes.</p>
                         </div>
 
                         <!-- CTA buttons -->
                         <div class="flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start pt-2">
-                            <a href="https://obqype.courses.store/915302" target="_blank" rel="noopener noreferrer"
+                            <a href="javascript:void(0)" onclick="openNewYearPopup()"
                                     class="w-full sm:w-auto btn-glow text-white font-bold px-7 py-4 rounded-xl flex items-center justify-center gap-3 text-base">
-                                <i class="ph ph-shopping-cart text-xl"></i>
-                                BUY NOW
+                                <i class="ph ph-user-plus text-xl"></i>
+                                REGISTER NOW
                             </a>
                             <a href="#home-results" 
                                class="w-full sm:w-auto px-6 py-4 rounded-xl font-bold text-slate-700 bg-white hover:bg-slate-100 border border-slate-300 text-center transition-colors">
@@ -747,7 +766,7 @@
                                 </tr>
                                 <tr>
                                     <td class="p-5 font-bold text-slate-800">Price</td>
-                                    <td class="p-5 font-black text-cyan-800 bg-cyan-50/50 border-x border-cyan-100 text-center text-base">₹4,530 (FLAT 30% OFF)</td>
+                                    <td class="p-5 font-black text-cyan-800 bg-cyan-50/50 border-x border-cyan-100 text-center text-base">₹4,530 (50% OFF · FIRST 15 MINUTES)</td>
                                     <td class="p-5 text-slate-600 text-center">₹2,000 – ₹15,000</td>
                                 </tr>
                             </tbody>
@@ -895,7 +914,7 @@
                     <span class="text-xs font-mono uppercase tracking-widest text-slate-500 font-bold block text-center">SURYA PLUS · NEET 2027</span>
                     <div class="text-center my-4">
                         <span class="text-5xl sm:text-6xl font-black text-navy-950">₹4,530</span>
-                        <p class="text-xs font-mono text-cyan-800 font-bold uppercase tracking-wider mt-2">FLAT 30% OFF · BUY NOW</p>
+                        <p class="text-xs font-mono text-cyan-800 font-bold uppercase tracking-wider mt-2">50% OFF · FIRST 15 MINUTES</p>
                     </div>
 
                     <div class="my-6 py-4 border-y border-slate-200 space-y-3 text-sm text-slate-700">
@@ -936,7 +955,7 @@
                             <i class="ph ph-tag"></i>
                         </div>
                         <h3 class="text-lg font-bold text-navy-950 mb-2">What it costs</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed">₹4,530 — FLAT 30% OFF · BUY NOW</p>
+                        <p class="text-sm text-slate-600 leading-relaxed">₹4,530 — 50% OFF · FIRST 15 MINUTES</p>
                     </div>
                     <div class="bg-white p-7 rounded-2xl border border-slate-200 shadow-sm">
                         <div class="w-12 h-12 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center text-2xl mb-4 border border-cyan-200">
@@ -3257,6 +3276,207 @@ function toggleMobileMenu() {
                 sampleActivityInterval = setInterval(showSampleActivity, 7000);
             }, 2500);
         });
+    </script>
+
+
+    <script>
+    (function () {
+        const launchAt = new Date('2027-01-01T19:00:00+05:30').getTime();
+        const offerEndsAt = launchAt + 15 * 60 * 1000;
+        const ids = ['days', 'hours', 'minutes', 'seconds'];
+        function updateNewYearCountdown() {
+            const now = Date.now();
+            const remaining = Math.max(0, launchAt - now);
+            const values = [
+                Math.floor(remaining / 86400000),
+                Math.floor((remaining % 86400000) / 3600000),
+                Math.floor((remaining % 3600000) / 60000),
+                Math.floor((remaining % 60000) / 1000)
+            ];
+            ids.forEach((part, i) => {
+                const el = document.getElementById('ny-' + part);
+                if (el) el.textContent = String(values[i]).padStart(2, '0');
+            });
+            const status = document.getElementById('ny-countdown-status');
+            if (!status) return;
+            if (now < launchAt) {
+                status.textContent = 'Offer begins at launch and is valid for the first 15 minutes.';
+            } else if (now < offerEndsAt) {
+                const mins = Math.ceil((offerEndsAt - now) / 60000);
+                status.textContent = 'LIVE NOW · 50% OFF is active! ' + mins + ' minute(s) remaining.';
+            } else {
+                status.textContent = 'The 15-minute launch offer has ended.';
+            }
+        }
+        updateNewYearCountdown();
+        setInterval(updateNewYearCountdown, 1000);
+    })();
+    </script>
+
+
+
+
+    <style>
+      /* Refined responsive New Year registration popup */
+      @media (max-width: 700px) {
+        #ny-registration-modal { padding: 12px; }
+        #ny-registration-modal .ny-popup-shell {
+          display: block;
+          max-width: 520px;
+          max-height: 94vh;
+          border-radius: 22px;
+        }
+        #ny-registration-modal .ny-popup-visual {
+          width: 100%;
+          height: auto;
+        }
+        #ny-registration-modal .ny-popup-visual img {
+          display: block;
+          width: 100%;
+          height: auto;
+          min-height: 0;
+          max-height: 34vh;
+          aspect-ratio: 16 / 9;
+          object-fit: cover;
+        }
+        #ny-registration-modal .ny-popup-content { padding: 22px 18px 20px; }
+        #ny-registration-modal .ny-popup-content h2 { font-size: 30px; }
+      }
+    </style>
+
+
+    <!-- New Year registration popup -->
+    <div id="ny-registration-modal" class="fixed inset-0 z-[9999] hidden items-center justify-center bg-slate-950/75 backdrop-blur-md p-3 sm:p-5"
+         role="dialog" aria-modal="true" aria-labelledby="ny-popup-title">
+        <div class="ny-popup-shell relative flex w-full max-w-[1040px] max-h-[92vh] overflow-y-auto rounded-[28px] bg-white shadow-[0_30px_100px_rgba(0,0,0,.38)] ring-1 ring-white/30">
+            <button type="button" onclick="closeNewYearPopup()" aria-label="Close popup"
+                    class="absolute right-4 top-4 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-slate-950/75 text-white text-2xl shadow-lg transition hover:scale-105 hover:bg-slate-950">×</button>
+
+            <div class="ny-popup-visual relative w-[48%] shrink-0 overflow-hidden bg-slate-950">
+                <img src="./image3.png"
+                     alt="New Year celebration fireworks" class="h-full min-h-[560px] w-full object-cover object-center">
+             </div>
+
+            <div class="ny-popup-content flex min-w-0 flex-1 flex-col justify-center p-6 sm:p-9 lg:p-12 text-center">
+                <div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-cyan-50 text-cyan-700 ring-1 ring-cyan-100">
+                    <i class="ph ph-sparkle text-2xl"></i>
+                </div>
+                <p class="text-[11px] sm:text-xs font-extrabold uppercase tracking-[.2em] text-cyan-700">Surya Plus · New Year Special</p>
+                <h2 id="ny-popup-title" class="mt-3 text-3xl sm:text-4xl font-black leading-tight tracking-tight text-slate-950">Get 50% OFF</h2>
+                <p class="mt-2 text-base font-bold text-slate-700">For the first 15 minutes only!</p>
+
+                <div id="ny-popup-actions" class="mt-7 flex flex-col gap-3">
+                    <button type="button" onclick="showNewYearForm()"
+                            class="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-600 to-sky-500 px-5 py-4 text-sm font-extrabold tracking-wide text-white shadow-[0_10px_24px_rgba(2,132,199,.28)] transition hover:-translate-y-0.5 hover:shadow-[0_14px_28px_rgba(2,132,199,.34)]">
+                        REGISTER NOW <i class="ph ph-arrow-right text-lg transition group-hover:translate-x-1"></i>
+                    </button>
+                    <button type="button" onclick="closeNewYearPopup()"
+                            class="w-full rounded-xl border border-slate-200 bg-slate-50 px-5 py-3.5 text-sm font-bold text-slate-600 transition hover:border-slate-300 hover:bg-slate-100">
+                        CONTINUE TO WEBSITE
+                    </button>
+                </div>
+
+                <form id="ny-registration-form" class="mt-6 hidden space-y-3 text-left">
+                    <label class="block text-xs font-bold text-slate-700">Name
+                        <input name="name" type="text" autocomplete="name" required
+                               class="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none transition focus:border-cyan-500 focus:bg-white focus:ring-4 focus:ring-cyan-100"
+                               placeholder="Enter your full name">
+                    </label>
+                    <label class="block text-xs font-bold text-slate-700">Mobile Number
+                        <input name="mobile" type="tel" inputmode="numeric" autocomplete="tel" required pattern="[0-9+\\-\\s()]{10,16}"
+                               class="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none transition focus:border-cyan-500 focus:bg-white focus:ring-4 focus:ring-cyan-100"
+                               placeholder="Enter your mobile number">
+                    </label>
+                    <label class="block text-xs font-bold text-slate-700">Email ID
+                        <input name="email" type="email" autocomplete="email" required
+                               class="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none transition focus:border-cyan-500 focus:bg-white focus:ring-4 focus:ring-cyan-100"
+                               placeholder="Enter your email address">
+                    </label>
+                    <button type="submit" class="w-full rounded-xl bg-gradient-to-r from-cyan-600 to-sky-500 px-4 py-3.5 text-sm font-extrabold text-white shadow-lg transition hover:brightness-105">
+                        SUBMIT REGISTRATION
+                    </button>
+                    <p id="ny-form-status" class="text-center text-xs text-slate-500" aria-live="polite">
+                        Your details will be connected to the Google Sheet once the Apps Script URL is added.
+                    </p>
+                    <button type="button" onclick="showNewYearActions()" class="block w-full text-center text-xs font-bold text-slate-500 hover:text-cyan-700">
+                        ← Back to options
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script>
+    // Add your Google Apps Script Web App URL here when it is shared.
+    const GOOGLE_SHEETS_WEB_APP_URL = "PASTE_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+
+    function openNewYearPopup() {
+        const modal = document.getElementById('ny-registration-modal');
+        if (!modal) return;
+        showNewYearActions();
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.classList.add('overflow-hidden');
+    }
+    function showNewYearActions() {
+        const actions = document.getElementById('ny-popup-actions');
+        const form = document.getElementById('ny-registration-form');
+        if (actions) actions.classList.remove('hidden');
+        if (form) form.classList.add('hidden');
+    }
+    function closeNewYearPopup() {
+        const modal = document.getElementById('ny-registration-modal');
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.classList.remove('overflow-hidden');
+    }
+    function showNewYearForm() {
+        document.getElementById('ny-popup-actions').classList.add('hidden');
+        document.getElementById('ny-registration-form').classList.remove('hidden');
+    }
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') closeNewYearPopup();
+    });
+    document.getElementById('ny-registration-modal').addEventListener('click', function (event) {
+        if (event.target === this) closeNewYearPopup();
+    });
+    document.getElementById('ny-registration-form').addEventListener('submit', async function (event) {
+        event.preventDefault();
+        const status = document.getElementById('ny-form-status');
+        if (!GOOGLE_SHEETS_WEB_APP_URL || GOOGLE_SHEETS_WEB_APP_URL.includes('PASTE_GOOGLE_APPS_SCRIPT')) {
+            status.textContent = 'Registration form is ready. Google Sheets connection will be enabled after the Apps Script URL is added.';
+            status.className = 'text-center text-xs font-semibold text-amber-700';
+            return;
+        }
+        const submitButton = this.querySelector('button[type="submit"]');
+        submitButton.disabled = true;
+        submitButton.textContent = 'SUBMITTING...';
+        const payload = Object.fromEntries(new FormData(this).entries());
+        payload.source = 'Surya Plus New Year Launch';
+        try {
+            await fetch(GOOGLE_SHEETS_WEB_APP_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(payload)
+            });
+            status.textContent = 'Your registration request has been sent. Thank you!';
+            status.className = 'text-center text-xs font-semibold text-emerald-700';
+            this.reset();
+        } catch (error) {
+            status.textContent = 'Could not send your details right now. Please try again.';
+            status.className = 'text-center text-xs font-semibold text-red-600';
+        } finally {
+            submitButton.disabled = false;
+            submitButton.textContent = 'SUBMIT REGISTRATION';
+        }
+    });
+    // Show the welcome popup on every page load/refresh; top Register Now remains available.
+    window.addEventListener('load', function () {
+        setTimeout(function () {
+            openNewYearPopup();
+        }, 2200);
+    });
     </script>
 
 </body>
